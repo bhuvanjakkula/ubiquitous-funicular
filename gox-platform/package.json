@@ -4,6 +4,7 @@
   "version": "0.9.0",
   "type": "module",
   "scripts": {
+    "build": "node -e \"process.chdir('..'); import('../build.js')\"",
     "dev": "node src/server.js",
     "start": "node src/server.js",
     "test": "node --test test/*.test.js"
