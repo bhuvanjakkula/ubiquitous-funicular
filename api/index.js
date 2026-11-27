@@ -40,7 +40,12 @@ export default async function (req, res) {
     if (qPath) {
       let cleanPath = Array.isArray(qPath) ? qPath.join('/') : qPath;
       if (!cleanPath.startsWith('/')) cleanPath = '/' + cleanPath;
-      req.url = cleanPath;
+      const extraParams = new URLSearchParams();
+      for (const [k, v] of parsed.searchParams.entries()) {
+        if (k !== 'path' && k !== 'route') extraParams.append(k, v);
+      }
+      const qs = extraParams.toString();
+      req.url = qs ? `${cleanPath}${cleanPath.includes('?') ? '&' : '?'}${qs}` : cleanPath;
     } else if (forwardedUri && (forwardedUri.startsWith('/v1') || forwardedUri.startsWith('/health'))) {
       req.url = forwardedUri;
     } else if (req.url.startsWith('/api/v1')) {

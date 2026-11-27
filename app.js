@@ -659,6 +659,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFormHandlers();
   initActionButtons();
   initSecurityDesk();
+  initAdvancedTechSuite();
   initAuthAndPricingLayer();
   
   // Initial Data Fetch
@@ -677,7 +678,8 @@ document.addEventListener('DOMContentLoaded', () => {
 window.toggleModal = (modalId) => {
   const modal = document.getElementById(modalId);
   if (!modal) return;
-  modal.classList.toggle('hidden');
+  const isHidden = modal.classList.toggle('hidden');
+  modal.style.display = isHidden ? 'none' : 'flex';
 };
 
 // Tab Switcher
@@ -700,6 +702,9 @@ window.switchTab = (tabId) => {
     loadTrades();
   } else if (tabId === 'tab-settlement') {
     loadSettlements();
+  } else if (tabId === 'tab-advanced-tech') {
+    if (typeof window.loadTechRfqs === 'function') window.loadTechRfqs();
+    if (typeof window.runSurveillanceScan === 'function') window.runSurveillanceScan();
   }
 };
 
@@ -903,6 +908,17 @@ function updateParticipantSelects() {
       .map(p => `<option value="${p.id}">${p.legalName} (${p.country})</option>`)
       .join('');
   }
+
+  const zkSelect = document.getElementById('zk-participant-select');
+  if (zkSelect) zkSelect.innerHTML = optionsHtml;
+
+  const rfqReqSelect = document.getElementById('rfq-requester');
+  if (rfqReqSelect) {
+    rfqReqSelect.innerHTML = state.participants
+      .filter(p => p.status === 'VERIFIED')
+      .map(p => `<option value="${p.id}">${p.legalName}</option>`)
+      .join('');
+  }
 }
 
 window.verifyParticipant = async (id) => {
@@ -1017,6 +1033,15 @@ async function loadSecurities() {
 
   const matchingSecSelect = document.getElementById('matching-security-select');
   if (matchingSecSelect) matchingSecSelect.innerHTML = optionsHtml;
+
+  const aiValSecSelect = document.getElementById('ai-val-security');
+  if (aiValSecSelect) aiValSecSelect.innerHTML = optionsHtml;
+
+  const rfqSecSelect = document.getElementById('rfq-security');
+  if (rfqSecSelect) rfqSecSelect.innerHTML = optionsHtml;
+
+  const rwaSecSelect = document.getElementById('rwa-security');
+  if (rwaSecSelect) rwaSecSelect.innerHTML = optionsHtml;
 
   const filterMatchingAsset = document.getElementById('filter-matching-asset');
   if (filterMatchingAsset) {
@@ -1141,7 +1166,7 @@ async function loadCapTable() {
 
   const tbody = document.getElementById('table-captable-tbody');
   if (breakdown.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">No cap table entries for this issuer.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted">No cap table entries for this issuer.</td></tr>`;
   } else {
     tbody.innerHTML = breakdown.map(e => `
       <tr>
@@ -1261,7 +1286,7 @@ async function loadDepthLadder() {
             <div class="depth-bar-fill" style="width: ${pct}%"></div>
             <span>${(b.quantity || 0).toLocaleString()}</span>
             <span class="text-dim">${(b.cumulative || 0).toLocaleString()}</span>
-            <span class="text-success font-bold">${((b.priceMinor || 0) / 100).toFixed(2)}</span>
+            <span class="text-success font-bold">$${((b.priceMinor || 0) / 100).toFixed(2)}</span>
           </div>
         `;
       }).join('');
@@ -1274,7 +1299,7 @@ async function loadDepthLadder() {
         return `
           <div class="depth-row ask">
             <div class="depth-bar-fill" style="width: ${pct}%"></div>
-            <span class="text-danger font-bold">${((a.priceMinor || 0) / 100).toFixed(2)}</span>
+            <span class="text-danger font-bold">$${((a.priceMinor || 0) / 100).toFixed(2)}</span>
             <span class="text-dim">${(a.cumulative || 0).toLocaleString()}</span>
             <span>${(a.quantity || 0).toLocaleString()}</span>
           </div>
@@ -1300,11 +1325,11 @@ async function loadPricingStats() {
     const elSpread = document.getElementById('ref-spread');
     const elVwap = document.getElementById('ref-vwap');
 
-    if (elBestBid) elBestBid.textContent = stats.bestBid ? `${(stats.bestBid / 100).toFixed(2)}` : '$112.50';
-    if (elBestAsk) elBestAsk.textContent = stats.bestAsk ? `${(stats.bestAsk / 100).toFixed(2)}` : '$113.50';
-    if (elMid) elMid.textContent = stats.mid ? `${(stats.mid / 100).toFixed(2)}` : '$113.00';
-    if (elSpread) elSpread.textContent = (stats.spread !== null && stats.spread !== undefined) ? `${(stats.spread / 100).toFixed(2)}` : '$1.00';
-    if (elVwap) elVwap.textContent = stats.vwap ? `${(stats.vwap / 100).toFixed(2)}` : '$113.00';
+    if (elBestBid) elBestBid.textContent = stats.bestBid ? `$${(stats.bestBid / 100).toFixed(2)}` : '$112.50';
+    if (elBestAsk) elBestAsk.textContent = stats.bestAsk ? `$${(stats.bestAsk / 100).toFixed(2)}` : '$113.50';
+    if (elMid) elMid.textContent = stats.mid ? `$${(stats.mid / 100).toFixed(2)}` : '$113.00';
+    if (elSpread) elSpread.textContent = (stats.spread !== null && stats.spread !== undefined) ? `$${(stats.spread / 100).toFixed(2)}` : '$1.00';
+    if (elVwap) elVwap.textContent = stats.vwap ? `$${(stats.vwap / 100).toFixed(2)}` : '$113.00';
   } catch (err) {}
 }
 
@@ -1319,58 +1344,7 @@ safeOn('btn-refresh-depth', 'click', () => {
   showToast('L2 Depth ladder refreshed', 'info');
 });
 
-// Order Placement Form
-safeOn('form-place-order', 'submit', async (e) => {
-  if (e && typeof e.preventDefault === 'function') e.preventDefault();
-  const participantId = document.getElementById('order-participant-select')?.value || 'PART-APOLLO';
-  const securityId = document.getElementById('pricing-security-select')?.value || 'SPCX-N';
-  const price = parseFloat(document.getElementById('order-price')?.value) || 113.0;
-  const quantity = parseInt(document.getElementById('order-quantity')?.value) || 5000;
-  const side = state.selectedSide || 'BUY';
-
-  // Optimistic order addition
-  const newOrder = {
-    id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
-    participantId,
-    securityId,
-    side,
-    priceMinor: Math.round(price * 100),
-    quantity,
-    remainingQuantity: quantity,
-    status: 'OPEN',
-    createdAt: new Date().toISOString()
-  };
-
-  const orders = state.orders || [];
-  orders.unshift(newOrder);
-  state.orders = orders;
-  saveStoredOrders(orders);
-
-  showToast(`⚡ Limit Order Placed: ${side} ${quantity.toLocaleString()} ${securityId} @ ${price.toFixed(2)}`, 'success');
-  const qtyInput = document.getElementById('order-quantity');
-  if (qtyInput) qtyInput.value = '';
-
-  await loadOrders();
-  if (typeof loadDepthLadder === 'function') await loadDepthLadder();
-  if (typeof loadPricingStats === 'function') await loadPricingStats();
-
-  // Background server dispatch
-  try {
-    await fetch(`${API_BASE}/v1/orders`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        participantId,
-        securityId,
-        side,
-        priceMinor: Math.round(price * 100),
-        quantity
-      })
-    });
-  } catch (err) {}
-
-  await refreshAllData();
-});
+// Order placement handled cleanly by window.handleOrderPlacement (avoids duplicate submissions)
 
 // -------------------------------------------------------------
 // Component 7: Liquidity & Matching
@@ -1440,38 +1414,7 @@ async function loadOrders() {
   `).join('');
 }
 
-window.cancelOrder = async (orderId) => {
-  try {
-    const orders = state.orders || [];
-    const target = orders.find(o => o.id === orderId);
-    if (target) target.status = 'CANCELED';
-    state.orders = orders;
-    saveStoredOrders(orders);
-
-    showToast(`Order ${orderId.substring(0, 8)} canceled successfully`, 'warning');
-    await loadOrders();
-
-    await fetch(`${API_BASE}/v1/orders/${orderId}/cancel`, { method: 'POST' }).catch(() => {});
-  } catch (e) {
-    showToast(e.message, 'danger');
-  }
-};
-
-window.cancelAllOrders = async () => {
-  try {
-    const res = await fetch(`${API_BASE}/v1/orders/cancel-all`, { method: 'POST' });
-    const data = await res.json();
-    if (res.ok) {
-      showToast(`Successfully canceled ${data.canceledCount || 0} open orders`, 'warning');
-      await refreshAllData();
-      await loadOrders();
-    } else {
-      showToast(`Bulk cancel failed: ${data.error || 'Server error'}`, 'danger');
-    }
-  } catch (e) {
-    showToast(e.message, 'danger');
-  }
-};
+// Unified cancelOrder & cancelAllOrders are defined above with full server + sessionStorage sync.
 
 async function loadTrades() {
   let trades = [];
@@ -1607,9 +1550,9 @@ async function loadSettlements() {
           <span class="badge ${s.assetStatus === 'CONFIRMED' ? 'badge-success' : 'badge-warning'}">${s.assetStatus}</span>
           ${s.assetStatus === 'PENDING' ? `<button class="btn btn-xs btn-outline ml-1" onclick="confirmSettlementLeg('${s.id}', 'asset')">Lock Asset</button>` : ''}
         </td>
-        <td><span class="badge ${s.status === 'SETTLED' ? 'badge-success' : 'badge-neutral'}">${s.status}</span></td>
+        <td><span class="badge ${s.status === 'SETTLED' ? 'badge-success' : s.status === 'READY_TO_SETTLE' ? 'badge-info' : 'badge-neutral'}">${s.status}</span></td>
         <td>
-          ${s.status === 'PENDING' ? `
+          ${s.status !== 'SETTLED' ? `
             <button class="btn btn-xs btn-primary" onclick="settleAtomic('${s.id}')">⚡ Settle Atomic</button>
           ` : `
             <button class="btn btn-xs btn-outline" onclick="viewReceipt('${s.id}')">View Receipt</button>
@@ -1999,6 +1942,10 @@ function initActionButtons() {
     if (confirm('Reset platform data to clean genesis state?')) {
       const res = await fetch(`${API_BASE}/v1/simulator/reset`, { method: 'POST' });
       if (res.ok) {
+        try {
+          sessionStorage.removeItem('gox_orders_cache');
+          sessionStorage.removeItem('gox_trades_cache');
+        } catch (e) {}
         showToast('Platform reset to genesis state with default assets', 'info');
         await refreshAllData();
       }
@@ -2163,20 +2110,298 @@ function initSecurityDesk() {
   }
 }
 
+// -------------------------------------------------------------
+// Component 11: Advanced Technologies & Institutional Applications
+// -------------------------------------------------------------
+function initAdvancedTechSuite() {
+  // 1. AI Quantitative Valuation & Liquidity Oracle
+  safeOn('form-ai-valuation', 'submit', async (e) => {
+    e.preventDefault();
+    const securityId = document.getElementById('ai-val-security')?.value || 'SPCX-N';
+    const scenario = document.getElementById('ai-val-scenario')?.value || 'BASE';
+    try {
+      const res = await fetch(`${API_BASE}/v1/tech/ai-valuation`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ securityId, scenario })
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error || 'Valuation failed');
+      const box = document.getElementById('ai-valuation-result');
+      if (box) {
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="font-bold text-success mb-1">✓ ${d.modelVersion} — ${d.securityId} (${d.scenario})</div>
+          <div class="font-mono text-xs" style="line-height: 1.65;">
+            AI Fair Value: <strong style="color:#38bdf8;">$${(d.aiFairValueMinor / 100).toFixed(2)}</strong> (Band: $${(d.lowBandMinor / 100).toFixed(2)} – $${(d.highBandMinor / 100).toFixed(2)})<br>
+            Liquidity Score: <strong class="text-success">${d.liquidityScore}/100</strong> | Spread: ${d.spreadBps} bps | Confidence: ${d.confidencePct}%<br>
+            Implied Market Cap: <strong>$${(d.impliedMarketCapUSD / 1e9).toFixed(2)}B</strong> | Depth: ${d.bidDepth.toLocaleString()} Bid / ${d.askDepth.toLocaleString()} Ask<br>
+            <span class="text-dim">Provenance Digest: ${d.provenanceDigest}</span>
+          </div>
+        `;
+      }
+      showToast(`AI Valuation computed for ${d.securityId}: $${(d.aiFairValueMinor / 100).toFixed(2)}`, 'success');
+    } catch (err) {
+      showToast(err.message, 'danger');
+    }
+  });
+
+  // 2. Zero-Knowledge (ZK) Accreditation & Compliance Prover
+  safeOn('form-zk-prover', 'submit', async (e) => {
+    e.preventDefault();
+    const participantId = document.getElementById('zk-participant-select')?.value || 'PART-APOLLO';
+    const claimType = document.getElementById('zk-claim-type')?.value || 'QUALIFIED_PURCHASER_KYC';
+    try {
+      const res = await fetch(`${API_BASE}/v1/tech/zk-proof`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ participantId, claimType })
+      });
+      const p = await res.json();
+      if (!res.ok) throw new Error(p.error || 'ZK Proof generation failed');
+      const box = document.getElementById('zk-proof-result');
+      if (box) {
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="font-bold ${p.eligible ? 'text-success' : 'text-danger'} mb-1">
+            ${p.eligible ? '✓ ZK-SNARK ELIGIBLE PROOF GENERATED' : '✕ ZK-SNARK INELIGIBLE ATTESTATION'} (${p.proofId})
+          </div>
+          <div class="font-mono text-xs" style="word-break: break-all; line-height: 1.55;">
+            Scheme: ${p.scheme}<br>
+            Commitment: <span class="text-primary">${p.commitment.slice(0, 32)}...</span><br>
+            Nullifier: <span class="text-dim">${p.nullifier.slice(0, 32)}...</span><br>
+            Hidden PII: <span class="text-success">${p.hiddenFields.join(', ')}</span>
+          </div>
+          <div class="mt-2">
+            <button type="button" class="btn btn-xs btn-outline" onclick="window.verifyZkProof('${p.proofId}')">🔍 Verify ZK Proof On-Ledger</button>
+            <span id="zk-verify-badge-${p.proofId}" class="ml-2 text-xs font-mono"></span>
+          </div>
+        `;
+      }
+      showToast(`Zero-Knowledge Proof ${p.proofId} generated (PII shielded)`, 'success');
+    } catch (err) {
+      showToast(err.message, 'danger');
+    }
+  });
+
+  window.verifyZkProof = async (proofId) => {
+    try {
+      const res = await fetch(`${API_BASE}/v1/tech/zk-verify`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ proofId })
+      });
+      const v = await res.json();
+      const badge = document.getElementById(`zk-verify-badge-${proofId}`);
+      if (badge) {
+        badge.textContent = v.valid ? `✓ VERIFIED (${v.eligible ? 'ELIGIBLE' : 'NOT ELIGIBLE'})` : '✕ INVALID PROOF';
+        badge.className = `ml-2 text-xs font-mono ${v.valid ? 'text-success font-bold' : 'text-danger'}`;
+      }
+      showToast(v.valid ? `ZK Proof ${proofId} cryptographically verified!` : 'ZK Proof verification failed', v.valid ? 'success' : 'danger');
+    } catch (err) {
+      showToast(err.message, 'danger');
+    }
+  };
+
+  // 3. Institutional RFQ Dark Pool Block Desk
+  window.loadTechRfqs = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/v1/tech/rfqs`);
+      if (!res.ok) return;
+      const rfqs = await res.json();
+      const tbody = document.getElementById('table-tech-rfqs-tbody');
+      if (!tbody) return;
+      if (!rfqs.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted">No block RFQs yet. Broadcast an institutional RFQ above.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rfqs.map(rfq => {
+        const lastQuote = rfq.quotes?.at(-1);
+        return `
+          <tr>
+            <td class="font-mono text-xs text-primary">${rfq.id.substring(0, 8)}...</td>
+            <td><strong>${rfq.securityId}</strong></td>
+            <td><span class="badge ${rfq.side === 'BUY' ? 'badge-success' : 'badge-danger'}">${rfq.side}</span></td>
+            <td class="font-mono">${(rfq.quantity || 0).toLocaleString()}</td>
+            <td class="font-mono text-xs">${rfq.quotes?.length || 0}${lastQuote ? ` ($${(lastQuote.priceMinor / 100).toFixed(2)})` : ''}</td>
+            <td><span class="badge ${['EXECUTED', 'ACCEPTED'].includes(rfq.status) ? 'badge-success' : 'badge-info'}">${rfq.status}</span></td>
+            <td>
+              ${rfq.status === 'OPEN' ? `
+                <button type="button" class="btn btn-xs btn-outline" onclick="window.submitRfqQuote('${rfq.id}', '${rfq.securityId}')">+ Quote</button>
+                ${lastQuote ? `<button type="button" class="btn btn-xs btn-primary ml-1" onclick="window.acceptRfqQuote('${rfq.id}', '${lastQuote.id}')">⚡ Accept → DvP</button>` : ''}
+              ` : `<button type="button" class="btn btn-xs btn-outline text-success" onclick="switchTab('tab-settlement')">View DvP ➔</button>`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    } catch (e) {}
+  };
+
+  safeOn('form-tech-rfq', 'submit', async (e) => {
+    e.preventDefault();
+    const requesterId = document.getElementById('rfq-requester')?.value || 'PART-APOLLO';
+    const securityId = document.getElementById('rfq-security')?.value || 'SPCX-N';
+    const side = document.getElementById('rfq-side')?.value || 'BUY';
+    const quantity = Number(document.getElementById('rfq-quantity')?.value) || 10000;
+    try {
+      const res = await fetch(`${API_BASE}/v1/tech/rfqs`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ requesterId, securityId, side, quantity })
+      });
+      const rfq = await res.json();
+      if (!res.ok) throw new Error(rfq.error || 'RFQ creation failed');
+      showToast(`Block RFQ broadcast: ${side} ${quantity.toLocaleString()} ${securityId}`, 'success');
+      await window.loadTechRfqs();
+    } catch (err) {
+      showToast(err.message, 'danger');
+    }
+  });
+
+  window.submitRfqQuote = async (rfqId, securityId) => {
+    const defaultPrice = securityId === 'ANTH-C' ? 4990 : securityId === 'STRP-A' ? 3835 : 11325;
+    try {
+      const res = await fetch(`${API_BASE}/v1/tech/rfqs/${rfqId}/quote`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ responderId: 'PART-SEQUOIA', priceMinor: defaultPrice })
+      });
+      const q = await res.json();
+      if (!res.ok) throw new Error(q.error || 'Quote failed');
+      showToast(`Market-Maker Quote submitted: $${(q.priceMinor / 100).toFixed(2)}`, 'info');
+      await window.loadTechRfqs();
+    } catch (err) {
+      showToast(err.message, 'danger');
+    }
+  };
+
+  window.acceptRfqQuote = async (rfqId, quoteId) => {
+    try {
+      const res = await fetch(`${API_BASE}/v1/tech/rfqs/${rfqId}/accept`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ quoteId })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'RFQ accept failed');
+      showToast(`Block Trade Executed & Routed to DvP Settlement (${data.settlement.id.substring(0, 8)})!`, 'success');
+      await window.loadTechRfqs();
+      await refreshAllData();
+    } catch (err) {
+      showToast(err.message, 'danger');
+    }
+  };
+
+  // 4. Real-Time Market Surveillance Radar
+  window.runSurveillanceScan = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/v1/tech/surveillance`);
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error || 'Surveillance scan failed');
+      const box = document.getElementById('surveillance-result');
+      if (box) {
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+            <strong class="${d.status === 'NOMINAL' ? 'text-success' : 'text-warning'}">STATUS: ${d.status}</strong>
+            <span class="badge badge-info">Integrity: ${d.integrityScore}/100</span>
+          </div>
+          <div class="font-mono text-xs text-muted mb-2">
+            Orders: ${d.scannedOrders} | Trades: ${d.scannedTrades} | Entities: ${d.scannedParticipants} | Chain: ${d.auditChainIntact ? '✓ Valid' : '✕ Alert'}
+          </div>
+          ${d.alerts.length === 0
+            ? '<div class="text-success text-xs">✓ Zero anomalies detected across active books.</div>'
+            : d.alerts.map(a => `<div class="text-xs mb-1" style="padding:0.35rem; background:rgba(244,63,94,0.1); border-left:2px solid #f43f5e; border-radius:3px;"><strong>[${a.severity}] ${a.code}:</strong> ${a.detail}</div>`).join('')
+          }
+        `;
+      }
+      showToast(`Market Surveillance Scan Complete: ${d.integrityScore}/100 Integrity`, 'info');
+    } catch (err) {
+      showToast(err.message, 'danger');
+    }
+  };
+
+  // 5. Post-Quantum Cryptography (PQC) Hybrid Certificate Vault
+  safeOn('form-pqc-seal', 'submit', async (e) => {
+    e.preventDefault();
+    const payload = document.getElementById('pqc-payload-input')?.value || 'GOX-CERTIFICATE';
+    try {
+      const res = await fetch(`${API_BASE}/v1/tech/pqc-seal`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ payload })
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error || 'PQC seal failed');
+      const box = document.getElementById('pqc-seal-result');
+      if (box) {
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="font-bold text-success mb-1">⚛️ QUANTUM-RESISTANT SEAL CREATED (${d.sealId})</div>
+          <div class="font-mono text-xs" style="word-break: break-all; line-height: 1.55;">
+            Suite: <span class="text-primary">${d.suite}</span><br>
+            Standard: ${d.nistLevel}<br>
+            ML-KEM-1024 Capsule: <span class="text-dim">${d.kemEncapsulation.slice(0, 40)}...</span><br>
+            SHA3-512 Digest: <span class="text-success">${d.sha3_512.slice(0, 40)}...</span>
+          </div>
+        `;
+      }
+      showToast(`Post-Quantum Hybrid Seal ${d.sealId} created!`, 'success');
+    } catch (err) {
+      showToast(err.message, 'danger');
+    }
+  });
+
+  // 6. Cross-Chain RWA Tokenization Bridge
+  safeOn('form-rwa-bridge', 'submit', async (e) => {
+    e.preventDefault();
+    const securityId = document.getElementById('rwa-security')?.value || 'SPCX-N';
+    const network = document.getElementById('rwa-network')?.value || 'CANTON_INSTITUTIONAL';
+    const quantity = Number(document.getElementById('rwa-quantity')?.value) || 10000;
+    try {
+      const res = await fetch(`${API_BASE}/v1/tech/bridge-tokenize`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ securityId, network, quantity })
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error || 'RWA tokenization failed');
+      const box = document.getElementById('rwa-bridge-result');
+      if (box) {
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="font-bold text-success mb-1">✓ RWA TOKENS MINTED &amp; LOCKED (${d.bridgeId})</div>
+          <div class="font-mono text-xs" style="word-break: break-all; line-height: 1.55;">
+            Asset: <strong>${d.quantity.toLocaleString()} ${d.securityId}</strong> | Standard: ${d.standard}<br>
+            Network: <span class="text-primary">${d.network}</span> | Gate: ${d.complianceGate}<br>
+            Tx Hash: <span class="text-dim">${d.txHash}</span>
+          </div>
+        `;
+      }
+      showToast(`Minted ${d.quantity.toLocaleString()} ${d.securityId} RWA tokens on ${d.network}`, 'success');
+    } catch (err) {
+      showToast(err.message, 'danger');
+    }
+  });
+}
+
 /**
- * Layer 1 (Auth), Layer 2 (Pricing $299/$999), and Support Desk (bjtmusic12@gmail.com) Controller
+ * Layer 1 (Auth + Forgot Password), Layer 2 (Pricing $299/$999/$9,000), and Support Desk (contact@apolloaiglobalcompany.com) Controller
  */
 function initAuthAndPricingLayer() {
   const formSignIn = document.getElementById('form-auth-signin');
   const formSignUp = document.getElementById('form-auth-signup');
-// layers initialized at top
-  const layerSupport = document.getElementById('layer-support');
-  const layerDashboard = document.getElementById('layer-dashboard');
-  
+  const forgotContainer = document.getElementById('auth-forgot-container');
+  const formForgot = document.getElementById('form-auth-forgot');
+  const formReset = document.getElementById('form-auth-reset');
+
+  const SUPPORT_EMAIL = 'contact@apolloaiglobalcompany.com';
+
   const STRIPE_PAYMENT_LINKS = {
-    PRO_INDIVIDUAL: 'https://buy.stripe.com/test_3cIaEPfJY9y53mL3022oE0f',
-    FIRM: 'https://buy.stripe.com/test_00w8wHeFU8u1cXl8km2oE0g',
-    ENTERPRISE: 'https://buy.stripe.com/test_fZubIT7ds6lT9L9fMO2oE0h'
+    PRO_INDIVIDUAL: 'https://buy.stripe.com/3cIeV5gO2eSpf5tasu2oE19',
+    PROFESSIONAL: 'https://buy.stripe.com/3cIeV5gO2eSpf5tasu2oE19',
+    FIRM: 'https://buy.stripe.com/bJe6oz7ds4dL9L99oq2oE18',
+    INSTITUTIONAL: 'https://buy.stripe.com/bJe6oz7ds4dL9L99oq2oE18',
+    ENTERPRISE: 'https://buy.stripe.com/4gM7sDcxM11z7D1gQS2oE17'
   };
 
   const OWNER_EMAIL = 'bhuvanjakkula@gmail.com';
@@ -2338,24 +2563,170 @@ function initAuthAndPricingLayer() {
   // Always present Layer 1 (Sign In & Sign Up Gateway) first on page arrival
   window.showLayer1();
 
-  // Tab switching between Sign In and Sign Up
+  // Tab switching between Sign In, Sign Up, and Forgot Password
   window.switchAuthTab = (tab) => {
     const btnTabSignIn = document.getElementById('btn-tab-signin');
     const btnTabSignUp = document.getElementById('btn-tab-signup');
-// forms initialized at top
+    const btnTabForgot = document.getElementById('btn-tab-forgot');
 
-    if (tab === 'signup') {
-      if (btnTabSignUp) btnTabSignUp.classList.add('active');
-      if (btnTabSignIn) btnTabSignIn.classList.remove('active');
-      if (formSignIn) formSignIn.style.display = 'none';
-      if (formSignUp) formSignUp.style.display = 'block';
+    if (btnTabSignIn) btnTabSignIn.classList.toggle('active', tab === 'signin');
+    if (btnTabSignUp) btnTabSignUp.classList.toggle('active', tab === 'signup');
+    if (btnTabForgot) btnTabForgot.classList.toggle('active', tab === 'forgot');
+
+    if (formSignIn) formSignIn.style.display = tab === 'signin' ? 'block' : 'none';
+    if (formSignUp) formSignUp.style.display = tab === 'signup' ? 'block' : 'none';
+    if (forgotContainer) forgotContainer.style.display = tab === 'forgot' ? 'block' : 'none';
+  };
+
+  let latestResetData = null;
+
+  function openResetPasswordForm(token, email) {
+    window.showLayer1();
+    window.switchAuthTab('forgot');
+    const tokenInput = document.getElementById('reset-token-input');
+    const targetEmailEl = document.getElementById('reset-target-email');
+    if (tokenInput) tokenInput.value = token;
+    if (targetEmailEl) targetEmailEl.textContent = email;
+    if (formReset) formReset.style.display = 'block';
+    const newPwInput = document.getElementById('reset-new-password');
+    if (newPwInput) newPwInput.focus();
+  }
+
+  // Handle URL ?resetToken=...&email=... arrival
+  (async () => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlToken = params.get('resetToken');
+      if (urlToken) {
+        const res = await fetch(`${API_BASE}/v1/auth/reset-password/verify?token=${encodeURIComponent(urlToken)}`);
+        const data = await res.json();
+        if (res.ok && data.valid) {
+          openResetPasswordForm(urlToken, data.email);
+          showToast(`Password reset link verified for ${data.email}. Enter your new password.`, 'info');
+        } else {
+          window.switchAuthTab('forgot');
+          showToast(data.message || 'Password reset link is invalid or expired.', 'danger');
+        }
+      }
+    } catch (e) {}
+  })();
+
+  // Step 1: Request Password Update Link by Registered Email
+  if (formForgot) {
+    formForgot.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('forgot-email')?.value?.trim() || '';
+      if (!email) {
+        showToast('Please enter your registered email address.', 'warning');
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/v1/auth/forgot-password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || data.error || 'Could not generate reset link');
+
+        latestResetData = data;
+        const resultBox = document.getElementById('forgot-link-result');
+        const resolvedEl = document.getElementById('forgot-resolved-email');
+        const urlEl = document.getElementById('forgot-reset-url-display');
+        if (resolvedEl) resolvedEl.textContent = data.email;
+        if (urlEl) urlEl.textContent = data.resetUrl;
+        if (resultBox) resultBox.classList.remove('hidden');
+
+        showToast(`Password update link generated for ${data.email}!`, 'success');
+      } catch (err) {
+        showToast(err.message, 'danger');
+      }
+    });
+  }
+
+  safeOn('btn-open-reset-form', 'click', () => {
+    if (!latestResetData) return;
+    openResetPasswordForm(latestResetData.token, latestResetData.email);
+  });
+
+  safeOn('btn-copy-reset-link', 'click', async () => {
+    if (!latestResetData?.resetUrl) return;
+    try {
+      await navigator.clipboard.writeText(latestResetData.resetUrl);
+      showToast('Password update link copied to clipboard!', 'success');
+    } catch {
+      showToast('Link ready: click "Open Update Password Link" to continue.', 'info');
+    }
+  });
+
+  // Live New Password & Confirmation Password match feedback
+  const checkPasswordMatch = () => {
+    const pw = document.getElementById('reset-new-password')?.value || '';
+    const cpw = document.getElementById('reset-confirm-password')?.value || '';
+    const msg = document.getElementById('reset-password-match-msg');
+    if (!msg) return;
+    if (!pw && !cpw) {
+      msg.textContent = '';
+      return;
+    }
+    if (pw.length < 6) {
+      msg.textContent = '⚠ Password must be at least 6 characters.';
+      msg.className = 'text-warning';
+    } else if (cpw && pw !== cpw) {
+      msg.textContent = '✕ New password and confirmation password do not match.';
+      msg.className = 'text-danger';
+    } else if (cpw && pw === cpw) {
+      msg.textContent = '✓ Passwords match.';
+      msg.className = 'text-success';
     } else {
-      if (btnTabSignIn) btnTabSignIn.classList.add('active');
-      if (btnTabSignUp) btnTabSignUp.classList.remove('active');
-      if (formSignIn) formSignIn.style.display = 'block';
-      if (formSignUp) formSignUp.style.display = 'none';
+      msg.textContent = '';
     }
   };
+  safeOn('reset-new-password', 'input', checkPasswordMatch);
+  safeOn('reset-confirm-password', 'input', checkPasswordMatch);
+
+  // Step 2: Submit New Password + Confirmation Password
+  if (formReset) {
+    formReset.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = document.getElementById('reset-token-input')?.value?.trim() || '';
+      const newPassword = document.getElementById('reset-new-password')?.value || '';
+      const confirmPassword = document.getElementById('reset-confirm-password')?.value || '';
+
+      if (newPassword.length < 6) {
+        showToast('New password must be at least 6 characters.', 'warning');
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        showToast('New password and confirmation password do not match.', 'danger');
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/v1/auth/reset-password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token, newPassword, confirmPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || data.error || 'Failed to update password');
+
+        showToast(`Password updated successfully for ${data.email}! Sign in with your new password.`, 'success');
+        formReset.reset();
+        formReset.style.display = 'none';
+        document.getElementById('forgot-link-result')?.classList.add('hidden');
+        const signinEmail = document.getElementById('signin-email');
+        if (signinEmail && data.email) signinEmail.value = data.email;
+        window.switchAuthTab('signin');
+        try {
+          const cleanUrl = window.location.pathname;
+          window.history.replaceState({}, document.title, cleanUrl);
+        } catch (err) {}
+      } catch (err) {
+        showToast(err.message, 'danger');
+      }
+    });
+  }
 
   const btnTabSignIn = document.getElementById('btn-tab-signin');
   const btnTabSignUp = document.getElementById('btn-tab-signup');
@@ -2678,9 +3049,15 @@ function initAuthAndPricingLayer() {
 
   if (btnPricingSupportLink) {
     btnPricingSupportLink.addEventListener('click', () => {
-      if (layerPricing) layerPricing.classList.add('hidden');
+      if (layerPricing) {
+        layerPricing.classList.add('hidden');
+        layerPricing.style.display = 'none';
+      }
       const supportModal = document.getElementById('modal-support-enquiry');
-      if (supportModal) supportModal.classList.remove('hidden');
+      if (supportModal) {
+        supportModal.classList.remove('hidden');
+        supportModal.style.display = 'flex';
+      }
     });
   }
 
@@ -2740,7 +3117,7 @@ function initAuthAndPricingLayer() {
     });
   }
 
-  // Layer 3: Support Enquiry Modal (Contact bjtmusic12@gmail.com)
+  // Layer 3: Support Enquiry Modal (Contact contact@apolloaiglobalcompany.com)
   const formSupport = document.getElementById('form-support-enquiry');
   if (formSupport) {
     formSupport.addEventListener('submit', async (e) => {
@@ -2762,8 +3139,12 @@ function initAuthAndPricingLayer() {
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Failed to submit enquiry');
 
-        showToast(`Enquiry Ticket ${data.ticketId} dispatched to bjtmusic12@gmail.com!`, 'success');
-        document.getElementById('modal-support-enquiry')?.classList.add('hidden');
+        showToast(`Enquiry Ticket ${data.ticketId} dispatched to ${SUPPORT_EMAIL}!`, 'success');
+        const supportModal = document.getElementById('modal-support-enquiry');
+        if (supportModal) {
+          supportModal.classList.add('hidden');
+          supportModal.style.display = 'none';
+        }
         formSupport.reset();
       } catch (err) {
         showToast(err.message, 'danger');
@@ -2784,10 +3165,10 @@ window.verifyHolding = typeof verifyHolding !== 'undefined' ? verifyHolding : wi
 window.cancelOrder = typeof cancelOrder !== 'undefined' ? cancelOrder : window.cancelOrder;
 window.cancelAllOrders = typeof cancelAllOrders !== 'undefined' ? cancelAllOrders : window.cancelAllOrders;
 window.initiateDvPFromTrade = typeof initiateDvPFromTrade !== 'undefined' ? initiateDvPFromTrade : window.initiateDvPFromTrade;
-window.confirmLeg = typeof confirmLeg !== 'undefined' ? confirmLeg : window.confirmLeg;
+window.confirmLeg = window.confirmSettlementLeg;
 window.settleAtomic = typeof settleAtomic !== 'undefined' ? settleAtomic : window.settleAtomic;
 window.viewReceipt = typeof viewReceipt !== 'undefined' ? viewReceipt : window.viewReceipt;
-window.confirmAllLegs = typeof confirmAllLegs !== 'undefined' ? confirmAllLegs : window.confirmAllLegs;
-window.settleAllReady = typeof settleAllReady !== 'undefined' ? settleAllReady : window.settleAllReady;
+window.confirmAllLegs = () => document.getElementById('btn-confirm-all-legs')?.click();
+window.settleAllReady = () => document.getElementById('btn-settle-all-ready')?.click();
 window.showLayer1 = typeof showLayer1 !== 'undefined' ? showLayer1 : window.showLayer1;
 window.showLayer2 = typeof showLayer2 !== 'undefined' ? showLayer2 : window.showLayer2;

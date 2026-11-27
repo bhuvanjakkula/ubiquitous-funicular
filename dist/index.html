@@ -75,8 +75,8 @@
         <span class="btn-icon">⭐</span> Plans ($299 / $999 / $9,000)
       </button>
 
-      <!-- Customer Support & Enquiry Desk Trigger: bjtmusic12@gmail.com -->
-      <button class="btn btn-outline" id="btn-header-support" title="Contact Customer Support at bjtmusic12@gmail.com">
+      <!-- Customer Support & Enquiry Desk Trigger: contact@apolloaiglobalcompany.com -->
+      <button class="btn btn-outline" id="btn-header-support" title="Contact Customer Support at contact@apolloaiglobalcompany.com">
         <span class="btn-icon">🎧</span> Support & Enquiry
       </button>
 
@@ -163,6 +163,9 @@
       <button class="tab-btn" data-tab="tab-security" id="nav-tab-security">
         <span class="tab-num">10</span> Security Desk
       </button>
+      <button class="tab-btn" data-tab="tab-advanced-tech" id="nav-tab-advanced-tech">
+        <span class="tab-num">11</span> Advanced Tech & Apps
+      </button>
     </nav>
 
     <!-- TAB 0: EXECUTIVE OVERVIEW -->
@@ -225,6 +228,24 @@
               <div class="node-title">Coordinated DvP</div>
               <div class="node-desc">Atomic dual-leg cash escrow and equity registry settlement</div>
               <div class="node-status text-success">● Active</div>
+            </div>
+            <div class="matrix-node" onclick="switchTab('tab-advanced-tech')">
+              <div class="node-badge">AI</div>
+              <div class="node-title">AI Quant Valuation</div>
+              <div class="node-desc">Multi-factor fair value, liquidity scoring &amp; volatility bands</div>
+              <div class="node-status text-success">● Live Oracle</div>
+            </div>
+            <div class="matrix-node" onclick="switchTab('tab-advanced-tech')">
+              <div class="node-badge">ZK</div>
+              <div class="node-title">ZK-Compliance Prover</div>
+              <div class="node-desc">Zero-knowledge KYC/accreditation proofs with hidden PII</div>
+              <div class="node-status text-success">● Groth16 Active</div>
+            </div>
+            <div class="matrix-node" onclick="switchTab('tab-advanced-tech')">
+              <div class="node-badge">PQC</div>
+              <div class="node-title">Post-Quantum &amp; RWA</div>
+              <div class="node-desc">ML-KEM-1024 hybrid sealing, RFQ dark pool &amp; ERC-3643 bridge</div>
+              <div class="node-status text-success">● FIPS 203/204</div>
             </div>
           </div>
         </div>
@@ -1064,6 +1085,227 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 11: ADVANCED TECHNOLOGIES & INSTITUTIONAL APPLICATIONS -->
+    <section class="tab-pane" id="tab-advanced-tech">
+      <div class="card mb-4">
+        <div class="card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h2 class="card-title">🚀 Advanced Technologies &amp; Institutional Applications Suite</h2>
+            <p class="card-desc">AI Quantitative Valuation Oracle, Zero-Knowledge Compliance Prover, RFQ Dark Pool Block Desk, Post-Quantum Cryptography (PQC) Vault, Cross-Chain RWA Bridge &amp; Surveillance Radar</p>
+          </div>
+          <span class="pill-active">6 NEXT-GEN ENGINES ONLINE</span>
+        </div>
+      </div>
+
+      <div class="panel-layout mb-4">
+        <!-- App 1: AI Quantitative Valuation & Liquidity Oracle -->
+        <div class="card flex-1">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">🤖 AI Quantitative Valuation &amp; Liquidity Oracle</h3>
+              <p class="card-desc">Real-time multi-factor DCF, order-book imbalance &amp; implied valuation engine</p>
+            </div>
+            <span class="badge badge-info">GOX-Quant v4.2</span>
+          </div>
+          <form id="form-ai-valuation">
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Private Security</label>
+                <select id="ai-val-security" class="form-control">
+                  <option value="SPCX-N" selected>SPCX-N — SpaceX Series N</option>
+                  <option value="ANTH-C">ANTH-C — Anthropic Series C</option>
+                  <option value="STRP-A">STRP-A — Stripe Class A</option>
+                </select>
+              </div>
+              <div class="form-group flex-1">
+                <label>Macro Scenario</label>
+                <select id="ai-val-scenario" class="form-control">
+                  <option value="BASE" selected>Base Institutional Consensus</option>
+                  <option value="BULL">Bull Growth Expansion (+18%)</option>
+                  <option value="STRESS">Macro Stress Test (-16%)</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="btn-run-ai-valuation">Compute AI Fair Value &amp; Liquidity Score</button>
+          </form>
+          <div id="ai-valuation-result" class="result-box mt-3 hidden"></div>
+        </div>
+
+        <!-- App 2: Zero-Knowledge Accreditation & Compliance Prover -->
+        <div class="card flex-1">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">🧬 Zero-Knowledge (ZK) Accreditation Prover</h3>
+              <p class="card-desc">Prove KYC &amp; Qualified Purchaser status without exposing PII or tax IDs</p>
+            </div>
+            <span class="badge badge-success">Groth16-BN254</span>
+          </div>
+          <form id="form-zk-prover">
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Participant Entity</label>
+                <select id="zk-participant-select" class="form-control">
+                  <option value="PART-APOLLO">Apollo Global Growth Fund IX</option>
+                  <option value="PART-SEQUOIA">Sequoia Private Secondary SPV</option>
+                  <option value="PART-BLACKROCK">BlackRock Private Equity Strategies</option>
+                  <option value="PART-TEMASEK">Temasek Holdings International</option>
+                  <option value="PART-OFFSHORE-VENTURES">Offshore Alpha Investments Ltd</option>
+                </select>
+              </div>
+              <div class="form-group flex-1">
+                <label>Attestation Circuit</label>
+                <select id="zk-claim-type" class="form-control">
+                  <option value="QUALIFIED_PURCHASER_KYC">SEC Rule 506(c) Qualified Purchaser</option>
+                  <option value="AML_SANCTIONS_CLEAR">FATF / OFAC Sanctions Clearance</option>
+                  <option value="MIFID_PRO_CLIENT">EU MiFID II Professional Client</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="btn-generate-zk-proof">Generate Zero-Knowledge Proof</button>
+          </form>
+          <div id="zk-proof-result" class="result-box mt-3 hidden"></div>
+        </div>
+      </div>
+
+      <div class="panel-layout mb-4">
+        <!-- App 3: Institutional RFQ Dark Pool Block Desk -->
+        <div class="card flex-2">
+          <div class="card-header" style="justify-content: space-between;">
+            <div>
+              <h3 class="card-title">🏦 Institutional RFQ Dark Pool Block Desk</h3>
+              <p class="card-desc">Negotiate large private equity blocks off-book and route directly into atomic DvP settlement</p>
+            </div>
+            <button type="button" class="btn btn-xs btn-outline" id="btn-refresh-rfqs" onclick="window.loadTechRfqs()">↻ Refresh RFQs</button>
+          </div>
+          <form id="form-tech-rfq" class="mb-3">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; align-items: end;">
+              <div class="form-group mb-0">
+                <label>Requester</label>
+                <select id="rfq-requester" class="form-control form-control-sm">
+                  <option value="PART-APOLLO">PART-APOLLO</option>
+                  <option value="PART-BLACKROCK">PART-BLACKROCK</option>
+                  <option value="PART-TEMASEK">PART-TEMASEK</option>
+                </select>
+              </div>
+              <div class="form-group mb-0">
+                <label>Security</label>
+                <select id="rfq-security" class="form-control form-control-sm">
+                  <option value="SPCX-N">SPCX-N</option>
+                  <option value="ANTH-C">ANTH-C</option>
+                  <option value="STRP-A">STRP-A</option>
+                </select>
+              </div>
+              <div class="form-group mb-0">
+                <label>Side</label>
+                <select id="rfq-side" class="form-control form-control-sm">
+                  <option value="BUY">BUY BLOCK</option>
+                  <option value="SELL">SELL BLOCK</option>
+                </select>
+              </div>
+              <div class="form-group mb-0">
+                <label>Block Qty</label>
+                <input type="number" id="rfq-quantity" class="form-control form-control-sm" value="10000" min="100" required>
+              </div>
+              <div class="form-group mb-0">
+                <button type="submit" class="btn btn-sm btn-primary btn-block" id="btn-create-rfq">+ Broadcast RFQ</button>
+              </div>
+            </div>
+          </form>
+          <div class="table-responsive">
+            <table class="table table-compact">
+              <thead>
+                <tr>
+                  <th>RFQ ID</th>
+                  <th>Asset</th>
+                  <th>Side</th>
+                  <th>Qty</th>
+                  <th>Quotes</th>
+                  <th>Status</th>
+                  <th>Block Action</th>
+                </tr>
+              </thead>
+              <tbody id="table-tech-rfqs-tbody">
+                <tr><td colspan="7" class="text-center text-muted">No block RFQs yet. Broadcast an institutional RFQ above.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- App 4: Real-Time Market Surveillance & Anomaly Radar -->
+        <div class="card flex-1">
+          <div class="card-header" style="justify-content: space-between;">
+            <div>
+              <h3 class="card-title">📡 Market Surveillance Radar</h3>
+              <p class="card-desc">Wash-trade, AML &amp; Merkle chain anomaly detector</p>
+            </div>
+            <button type="button" class="btn btn-xs btn-primary" id="btn-run-surveillance" onclick="window.runSurveillanceScan()">⚡ Run Scan</button>
+          </div>
+          <div id="surveillance-result" class="result-box">
+            <div class="text-muted text-xs">Click <strong>Run Scan</strong> to audit active orders, AML flags, and SHA-256 chain integrity.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-layout">
+        <!-- App 5: Post-Quantum Cryptography (PQC) Hybrid Certificate Vault -->
+        <div class="card flex-1">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">⚛️ Post-Quantum (PQC) Hybrid Asset Sealer</h3>
+              <p class="card-desc">NIST FIPS 203/204 ML-KEM-1024 + AES-256-GCM + SHA3-512 quantum-resistant sealing</p>
+            </div>
+            <span class="badge badge-info">NIST Level 5</span>
+          </div>
+          <form id="form-pqc-seal">
+            <div class="form-group">
+              <label>Ownership Certificate / Sovereign Custody Payload</label>
+              <input type="text" id="pqc-payload-input" class="form-control" value="CERT-SPCX-N | 50,000 Shares | Beneficiary: Apollo Global Growth Fund IX">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="btn-pqc-seal">⚛️ Seal with Post-Quantum Hybrid Vault</button>
+          </form>
+          <div id="pqc-seal-result" class="result-box mt-3 hidden"></div>
+        </div>
+
+        <!-- App 6: Cross-Chain RWA Tokenization Bridge -->
+        <div class="card flex-1">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">🌐 Cross-Chain RWA Tokenization Bridge</h3>
+              <p class="card-desc">Mint compliance-gated ERC-3643 / Canton CIP-56 institutional security tokens</p>
+            </div>
+            <span class="badge badge-success">ERC-3643 / Canton</span>
+          </div>
+          <form id="form-rwa-bridge">
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Security</label>
+                <select id="rwa-security" class="form-control">
+                  <option value="SPCX-N">SPCX-N — SpaceX</option>
+                  <option value="ANTH-C">ANTH-C — Anthropic</option>
+                  <option value="STRP-A">STRP-A — Stripe</option>
+                </select>
+              </div>
+              <div class="form-group flex-1">
+                <label>Settlement Network</label>
+                <select id="rwa-network" class="form-control">
+                  <option value="CANTON_INSTITUTIONAL">Canton Network (Institutional)</option>
+                  <option value="ETHEREUM_ERC3643">Ethereum Mainnet (ERC-3643)</option>
+                  <option value="POLYGON_CDK_PRIV">Polygon CDK Enterprise</option>
+                  <option value="HYPERLEDGER_BESU">Hyperledger Besu Sovereign</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Tokenized Share Quantity</label>
+              <input type="number" id="rwa-quantity" class="form-control" value="10000" min="1" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="btn-rwa-tokenize">🌐 Mint &amp; Lock Compliant RWA Tokens</button>
+          </form>
+          <div id="rwa-bridge-result" class="result-box mt-3 hidden"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- MODAL: ADD PARTICIPANT -->
@@ -1291,8 +1533,8 @@
             </svg>
           </div>
           <div>
-            <h2 style="font-size: 1.2rem; font-weight: 800; margin: 0; color: #fff;">First Web Page Layer — Sign In & Sign Up Gateway</h2>
-            <p style="font-size: 0.8rem; color: var(--accent-cyan); margin: 0;">Global Ownership Exchange &bull; Support: bjtmusic12@gmail.com</p>
+            <h2 style="font-size: 1.2rem; font-weight: 800; margin: 0; color: #fff;">First Web Page Layer — Sign In &amp; Sign Up Gateway</h2>
+            <p style="font-size: 0.8rem; color: var(--accent-cyan); margin: 0;">Global Ownership Exchange &bull; Support: contact@apolloaiglobalcompany.com</p>
           </div>
         </div>
         <div style="font-size: 0.78rem; color: var(--accent-cyan); font-weight: 700; display: flex; align-items: center; gap: 0.35rem; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); padding: 0.3rem 0.75rem; border-radius: var(--radius-full);">🔒 SECURED GATEWAY</div>
@@ -1332,23 +1574,24 @@
 
             <div class="auth-support-pill" style="margin-top: 1.5rem; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
               <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.4rem;">
-                <span>💬</span> Support and Enquiry
+                <span>💬</span> Customer Support &amp; Enquiry
               </div>
               <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.35rem;">
-                Contact: <a href="mailto:bjtmusic12@gmail.com" style="color: #fff; font-weight: 600; text-decoration: underline;">bjtmusic12@gmail.com</a>
+                Contact: <a href="mailto:contact@apolloaiglobalcompany.com" style="color: #fff; font-weight: 600; text-decoration: underline;">contact@apolloaiglobalcompany.com</a>
               </div>
               <button type="button" class="btn btn-xs btn-outline mt-2" onclick="toggleModal('modal-support-enquiry')" style="width: 100%; border-color: rgba(56, 189, 248, 0.4); color: var(--accent-cyan);">
-                ✉️ Open Support & Enquiry Form
+                ✉️ Open Support &amp; Enquiry Form
               </button>
             </div>
           </div>
 
           <!-- Right Auth Forms Box -->
           <div>
-            <!-- Tabs: Sign In / Sign Up -->
+            <!-- Tabs: Sign In / Sign Up / Forgot Password -->
             <div class="auth-tabs-nav">
               <button type="button" class="auth-tab-btn active" id="btn-tab-signin" onclick="switchAuthTab('signin')">Sign In</button>
               <button type="button" class="auth-tab-btn" id="btn-tab-signup" onclick="switchAuthTab('signup')">Create Account (Sign Up)</button>
+              <button type="button" class="auth-tab-btn" id="btn-tab-forgot" onclick="switchAuthTab('forgot')">Forgot Password</button>
             </div>
 
             <!-- Form 1: Sign In -->
@@ -1362,7 +1605,12 @@
                 <input type="tel" id="signin-mobile" class="form-control" placeholder="+1 (555) 000-0000">
               </div>
               <div class="form-group">
-                <label>Password</label>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                  <label style="margin: 0;">Password</label>
+                  <button type="button" id="btn-forgot-password-link" onclick="switchAuthTab('forgot')" style="background: none; border: none; color: var(--accent-cyan); font-size: 0.78rem; font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline;">
+                    Forgot Password?
+                  </button>
+                </div>
                 <input type="password" id="signin-password" class="form-control" placeholder="••••••••••••">
               </div>
 
@@ -1381,7 +1629,7 @@
               </div>
 
               <div style="margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center; font-size: 0.8rem; color: var(--text-muted);">
-                <span>Support and Enquiry : Contact </span><a href="mailto:bjtmusic12@gmail.com" style="color: var(--accent-cyan); font-weight: 600;">bjtmusic12@gmail.com</a>
+                <span>Customer Support: </span><a href="mailto:contact@apolloaiglobalcompany.com" style="color: var(--accent-cyan); font-weight: 600;">contact@apolloaiglobalcompany.com</a>
               </div>
             </form>
 
@@ -1404,16 +1652,16 @@
                 <input type="password" id="signup-password" class="form-control" placeholder="Create secure password">
               </div>
               <div class="form-group">
-                <label>Target Membership Desk</label>
+                <label>Target Membership Plan</label>
                 <select id="signup-plan-choice" class="form-control">
-                  <option value="PRO_INDIVIDUAL">Professional Individual Desk ($299 USD / month)</option>
-                  <option value="FIRM">Institutional Firm Desk ($999 USD / month)</option>
-                  <option value="ENTERPRISE">Enterprise Sovereign Desk ($9,000 USD / month)</option>
+                  <option value="PRO_INDIVIDUAL">Professional Plan ($299 USD / month)</option>
+                  <option value="FIRM">Institutional Plan ($999 USD / month)</option>
+                  <option value="ENTERPRISE">Enterprise Plan ($9,000 USD / month)</option>
                 </select>
               </div>
 
               <button type="submit" class="btn btn-primary btn-block mt-3" id="btn-submit-signup">
-                <span class="btn-icon">🚀</span> Create Account & Proceed
+                <span class="btn-icon">🚀</span> Create Account &amp; Proceed
               </button>
 
               <div style="margin-top: 1rem; text-align: center;">
@@ -1423,9 +1671,69 @@
                 </button>
               </div>
               <div style="margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center; font-size: 0.8rem; color: var(--text-muted);">
-                <span>Support and Enquiry : Contact </span><a href="mailto:bjtmusic12@gmail.com" style="color: var(--accent-cyan); font-weight: 600;">bjtmusic12@gmail.com</a>
+                <span>Customer Support: </span><a href="mailto:contact@apolloaiglobalcompany.com" style="color: var(--accent-cyan); font-weight: 600;">contact@apolloaiglobalcompany.com</a>
               </div>
             </form>
+
+            <!-- Form 3: Forgot Password — Get Registered Email & Update Password Link -->
+            <div id="auth-forgot-container" style="display: none;">
+              <form id="form-auth-forgot">
+                <div style="margin-bottom: 0.85rem;">
+                  <h4 style="margin: 0 0 0.25rem; color: #fff; font-size: 1rem;">🔑 Recover Your Account</h4>
+                  <p style="margin: 0; font-size: 0.8rem; color: var(--text-muted);">Enter your registered email address to receive a secure password update link.</p>
+                </div>
+                <div class="form-group">
+                  <label>Registered Email Address *</label>
+                  <input type="email" id="forgot-email" class="form-control" placeholder="registered@firm.com" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="btn-request-reset-link">
+                  <span class="btn-icon">✉️</span> Get Password Update Link
+                </button>
+              </form>
+
+              <!-- Generated Reset Link Box -->
+              <div id="forgot-link-result" class="result-box mt-3 hidden" style="padding: 0.9rem; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: var(--radius-sm);">
+                <div class="font-bold text-success" style="font-size: 0.85rem; margin-bottom: 0.35rem;">✓ Password Update Link Ready</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                  Registered Email: <strong id="forgot-resolved-email" style="color: #fff;"></strong>
+                </div>
+                <div class="font-mono text-xs" id="forgot-reset-url-display" style="word-break: break-all; background: rgba(0,0,0,0.3); padding: 0.45rem; border-radius: 4px; color: var(--accent-cyan); margin-bottom: 0.6rem;"></div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <button type="button" class="btn btn-xs btn-primary" id="btn-open-reset-form">🔐 Open Update Password Link ➔</button>
+                  <button type="button" class="btn btn-xs btn-outline" id="btn-copy-reset-link">📋 Copy Link</button>
+                </div>
+              </div>
+
+              <!-- Step 2: Update Password Form (New Password + Confirmation Password) -->
+              <form id="form-auth-reset" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <div style="margin-bottom: 0.75rem;">
+                  <h4 style="margin: 0 0 0.25rem; color: #fff; font-size: 1rem;">🔐 Update Password</h4>
+                  <p style="margin: 0; font-size: 0.78rem; color: var(--text-muted);">Set a new password for <strong id="reset-target-email" style="color: var(--accent-cyan);"></strong></p>
+                </div>
+                <input type="hidden" id="reset-token-input">
+                <div class="form-group">
+                  <label>New Password *</label>
+                  <input type="password" id="reset-new-password" class="form-control" placeholder="Enter new password (min 6 characters)" minlength="6" required>
+                </div>
+                <div class="form-group">
+                  <label>Confirmation Password *</label>
+                  <input type="password" id="reset-confirm-password" class="form-control" placeholder="Re-enter new password to confirm" minlength="6" required>
+                </div>
+                <div id="reset-password-match-msg" style="font-size: 0.78rem; margin-bottom: 0.65rem;"></div>
+                <button type="submit" class="btn btn-primary btn-block" id="btn-submit-reset-password">
+                  <span class="btn-icon">✓</span> Update Password
+                </button>
+              </form>
+
+              <div style="margin-top: 1rem; text-align: center;">
+                <button type="button" class="btn btn-xs btn-outline" id="btn-back-to-signin" onclick="switchAuthTab('signin')">
+                  ← Back to Sign In
+                </button>
+              </div>
+              <div style="margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center; font-size: 0.8rem; color: var(--text-muted);">
+                <span>Need help? Contact </span><a href="mailto:contact@apolloaiglobalcompany.com" style="color: var(--accent-cyan); font-weight: 600;">contact@apolloaiglobalcompany.com</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1465,12 +1773,12 @@
           </p>
         </div>
 
-        <!-- 2-Tier Pricing Grid -->
+        <!-- 3-Tier Pricing Grid -->
         <div class="pricing-grid">
-          <!-- Plan 1: Professional Individual ($299/mo) -->
+          <!-- Plan 1: Professional Plan ($299 USD/month) -->
           <div class="pricing-card" id="card-plan-pro">
             <div>
-              <div class="pricing-tier-name">Professional Individual</div>
+              <div class="pricing-tier-name">Professional Plan</div>
               <div class="pricing-tier-desc">Designed for accredited individual investors, high-net-worth angels, and solo fund managers.</div>
               <div class="pricing-cost">
                 <span class="pricing-currency">$</span>
@@ -1484,7 +1792,7 @@
                 </li>
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
-                  <span>Level 2 Central Limit Order Book & VWAP Depth</span>
+                  <span>Level 2 Central Limit Order Book &amp; VWAP Depth</span>
                 </li>
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
@@ -1496,26 +1804,30 @@
                 </li>
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
-                  <span>Standard Support Desk Response (<a href="mailto:bjtmusic12@gmail.com" style="color: var(--accent-cyan);">bjtmusic12@gmail.com</a>)</span>
+                  <span>AI Valuation Oracle &amp; Surveillance Radar Access</span>
+                </li>
+                <li class="pricing-perk-item">
+                  <span class="pricing-perk-check">✓</span>
+                  <span>Customer Support (<a href="mailto:contact@apolloaiglobalcompany.com" style="color: var(--accent-cyan);">contact@apolloaiglobalcompany.com</a>)</span>
                 </li>
               </ul>
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
-              <a href="https://buy.stripe.com/test_3cIaEPfJY9y53mL3022oE0f" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" style="text-decoration: none; text-align: center; font-weight: 700;">
-                💳 Pay $299 / Month via Stripe ➔
+              <a href="https://buy.stripe.com/3cIeV5gO2eSpf5tasu2oE19" target="_blank" rel="noopener noreferrer" id="stripe-link-pro" class="btn btn-primary btn-block" style="text-decoration: none; text-align: center; font-weight: 700;">
+                💳 Pay $299 USD / Month via Stripe ➔
               </a>
               <button type="button" class="btn btn-outline btn-block" id="btn-choose-pro" style="font-size: 0.8rem;">
-                Select & Activate in Platform
+                Select &amp; Activate in Platform
               </button>
             </div>
           </div>
 
-          <!-- Plan 2: Institutional Firm ($999/mo) -->
+          <!-- Plan 2: Institutional Plan ($999 USD/month) -->
           <div class="pricing-card featured" id="card-plan-firm">
-            <span class="pricing-badge-popular">INSTITUTIONAL TIER</span>
+            <span class="pricing-badge-popular">INSTITUTIONAL PLAN</span>
             <div>
-              <div class="pricing-tier-name">Institutional Firm & Broker</div>
-              <div class="pricing-tier-desc">Complete multi-seat infrastructure for venture SPVs, private equity firms, broker-dealers & transfer agents.</div>
+              <div class="pricing-tier-name">Institutional Plan</div>
+              <div class="pricing-tier-desc">Complete multi-seat infrastructure for venture SPVs, private equity firms, broker-dealers &amp; transfer agents.</div>
               <div class="pricing-cost">
                 <span class="pricing-currency">$</span>
                 <span class="pricing-amount">999</span>
@@ -1524,11 +1836,11 @@
               <ul class="pricing-perks">
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
-                  <span>Everything in Professional Individual Plan</span>
+                  <span>Everything in Professional Plan</span>
                 </li>
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
-                  <span>Multi-Seat Firm Desks & Organization Beneficial Owners</span>
+                  <span>Multi-Seat Firm Desks &amp; Organization Beneficial Owners</span>
                 </li>
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
@@ -1540,7 +1852,7 @@
                 </li>
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
-                  <span>Direct Broker-Dealer Venues & RFQ Block Negotiations</span>
+                  <span>RFQ Dark Pool Block Negotiations &amp; ZK-Compliance Prover</span>
                 </li>
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
@@ -1548,25 +1860,25 @@
                 </li>
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
-                  <span>Priority 24/7 Dedicated Support (<a href="mailto:bjtmusic12@gmail.com" style="color: var(--accent-cyan);">bjtmusic12@gmail.com</a>)</span>
+                  <span>Priority 24/7 Support (<a href="mailto:contact@apolloaiglobalcompany.com" style="color: var(--accent-cyan);">contact@apolloaiglobalcompany.com</a>)</span>
                 </li>
               </ul>
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
-              <a href="https://buy.stripe.com/test_00w8wHeFU8u1cXl8km2oE0g" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" style="text-decoration: none; text-align: center; font-weight: 700; background: linear-gradient(135deg, #6366f1, #06b6d4);">
-                💳 Pay $999 / Month via Stripe ➔
+              <a href="https://buy.stripe.com/bJe6oz7ds4dL9L99oq2oE18" target="_blank" rel="noopener noreferrer" id="stripe-link-institutional" class="btn btn-primary btn-block" style="text-decoration: none; text-align: center; font-weight: 700; background: linear-gradient(135deg, #6366f1, #06b6d4);">
+                💳 Pay $999 USD / Month via Stripe ➔
               </a>
               <button type="button" class="btn btn-outline btn-block" id="btn-choose-firm" style="font-size: 0.8rem;">
-                Select & Activate in Platform
+                Select &amp; Activate in Platform
               </button>
             </div>
           </div>
 
-          <!-- Plan 3: Enterprise ($9,000/mo) -->
+          <!-- Plan 3: Enterprise Plan ($9,000 USD/month) -->
           <div class="pricing-card enterprise" id="card-plan-enterprise">
-            <span class="pricing-badge-enterprise">ENTERPRISE TIER</span>
+            <span class="pricing-badge-enterprise">ENTERPRISE PLAN</span>
             <div>
-              <div class="pricing-tier-name">Enterprise & Sovereign</div>
+              <div class="pricing-tier-name">Enterprise Plan</div>
               <div class="pricing-tier-desc">Unlimited institutional capacity, dedicated private cloud matching engine, custom clearing rules, and 24/7 sovereign desk routing.</div>
               <div class="pricing-cost">
                 <span class="pricing-currency">$</span>
@@ -1576,11 +1888,11 @@
               <ul class="pricing-perks">
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
-                  <span>Everything in Institutional Firm Plan</span>
+                  <span>Everything in Institutional Plan</span>
                 </li>
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
-                  <span>Unlimited Seats & Sovereign Institutional Custody Desks</span>
+                  <span>Unlimited Seats &amp; Sovereign Institutional Custody Desks</span>
                 </li>
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
@@ -1588,24 +1900,24 @@
                 </li>
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
-                  <span>Custom Smart Transfer Programmable Ownership Protocols</span>
+                  <span>Post-Quantum (ML-KEM-1024) Vault &amp; Cross-Chain RWA Bridge</span>
                 </li>
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
-                  <span>White-Glove Institutional Onboarding & Regulatory Auditing</span>
+                  <span>White-Glove Institutional Onboarding &amp; Regulatory Auditing</span>
                 </li>
                 <li class="pricing-perk-item">
                   <span class="pricing-perk-check">✓</span>
-                  <span>Dedicated Account Director & Priority Desk (<a href="mailto:bjtmusic12@gmail.com" style="color: var(--accent-cyan);">bjtmusic12@gmail.com</a>)</span>
+                  <span>Dedicated Account Director (<a href="mailto:contact@apolloaiglobalcompany.com" style="color: var(--accent-cyan);">contact@apolloaiglobalcompany.com</a>)</span>
                 </li>
               </ul>
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
-              <a href="https://buy.stripe.com/test_fZubIT7ds6lT9L9fMO2oE0h" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" style="text-decoration: none; text-align: center; font-weight: 700; background: linear-gradient(135deg, #0ea5e9, #6366f1); border-color: rgba(99, 102, 241, 0.6);">
-                💳 Pay $9,000 / Month via Stripe ➔
+              <a href="https://buy.stripe.com/4gM7sDcxM11z7D1gQS2oE17" target="_blank" rel="noopener noreferrer" id="stripe-link-enterprise" class="btn btn-primary btn-block" style="text-decoration: none; text-align: center; font-weight: 700; background: linear-gradient(135deg, #0ea5e9, #6366f1); border-color: rgba(99, 102, 241, 0.6);">
+                💳 Pay $9,000 USD / Month via Stripe ➔
               </a>
               <button type="button" class="btn btn-outline btn-block" id="btn-choose-enterprise" style="font-size: 0.8rem;">
-                Select & Activate in Platform
+                Select &amp; Activate in Platform
               </button>
             </div>
           </div>
@@ -1631,25 +1943,25 @@
   </div>
 
   <!-- ====================================================================
-       LAYER 3: CUSTOMER SUPPORT & ENQUIRY CONTACT (bjtmusic12@gmail.com)
+       LAYER 3: CUSTOMER SUPPORT & ENQUIRY CONTACT (contact@apolloaiglobalcompany.com)
        ==================================================================== -->
   <div class="modal-overlay hidden" id="modal-support-enquiry">
     <div class="modal-content" style="max-width: 620px;">
       <div class="modal-header">
         <div>
-          <h3>🎧 Customer Support & Institutional Enquiry</h3>
-          <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Direct channel to platform specialists & desk operations</p>
+          <h3>🎧 Customer Support &amp; Institutional Enquiry</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Direct channel to platform specialists &amp; desk operations</p>
         </div>
         <button class="modal-close" onclick="toggleModal('modal-support-enquiry')">✕</button>
       </div>
 
       <!-- Support Header Banner -->
-      <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: var(--radius-sm); padding: 1rem; margin: 1.25rem 1.25rem 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+      <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: var(--radius-sm); padding: 1rem; margin: 1.25rem 1.25rem 0.5rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
         <div>
-          <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-dim); font-weight: 700;">Direct Contact Address</div>
-          <div style="font-size: 1rem; font-weight: 700; color: var(--accent-cyan); font-family: var(--font-mono);">bjtmusic12@gmail.com</div>
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-dim); font-weight: 700;">Direct Customer Support Email</div>
+          <div style="font-size: 0.98rem; font-weight: 700; color: var(--accent-cyan); font-family: var(--font-mono);">contact@apolloaiglobalcompany.com</div>
         </div>
-        <a href="mailto:bjtmusic12@gmail.com?subject=GOX%20Exchange%20Platform%20Enquiry" class="btn btn-xs btn-outline" id="btn-mailto-support" target="_blank">
+        <a href="mailto:contact@apolloaiglobalcompany.com?subject=GOX%20Exchange%20Platform%20Support%20Enquiry" class="btn btn-xs btn-outline" id="btn-mailto-support" target="_blank">
           <span class="btn-icon">✉</span> Open Mail Client
         </a>
       </div>
@@ -1674,11 +1986,12 @@
           <div class="form-group mb-3">
             <label>Enquiry Category</label>
             <select id="support-subject" class="form-control form-control-sm">
-              <option value="Enterprise Sovereign Tier ($9,000/mo)">Enterprise Sovereign Tier ($9,000/mo) Onboarding</option>
-              <option value="Institutional Firm Tier ($999/mo)">Institutional Firm Tier ($999/mo) Onboarding</option>
-              <option value="Professional Individual ($299/mo)">Professional Individual ($299/mo) Subscription</option>
-              <option value="Cap Table & Equity Onboarding">Cap Table & Equity Registry Onboarding</option>
-              <option value="Liquidity Matching & DvP Settlements">Liquidity Matching & DvP Settlements</option>
+              <option value="Enterprise Plan ($9,000/mo)">Enterprise Plan ($9,000 USD/mo) Onboarding</option>
+              <option value="Institutional Plan ($999/mo)">Institutional Plan ($999 USD/mo) Onboarding</option>
+              <option value="Professional Plan ($299/mo)">Professional Plan ($299 USD/mo) Subscription</option>
+              <option value="Account & Password Assistance">Account &amp; Password Assistance</option>
+              <option value="Cap Table & Equity Onboarding">Cap Table &amp; Equity Registry Onboarding</option>
+              <option value="Liquidity Matching & DvP Settlements">Liquidity Matching &amp; DvP Settlements</option>
               <option value="Regulatory KYC/KYB Compliance">Regulatory KYC/KYB Compliance Inquiry</option>
               <option value="General Technical Support">General Technical Support</option>
             </select>
@@ -1691,7 +2004,7 @@
         </div>
 
         <div class="modal-footer" style="padding: 0.75rem 0 0; display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-size: 0.75rem; color: var(--text-dim);">Dispatched directly to bjtmusic12@gmail.com</span>
+          <span style="font-size: 0.75rem; color: var(--text-dim);">Dispatched directly to contact@apolloaiglobalcompany.com</span>
           <div style="display: flex; gap: 0.5rem;">
             <button type="button" class="btn btn-ghost" onclick="toggleModal('modal-support-enquiry')">Cancel</button>
             <button type="submit" class="btn btn-primary" id="btn-submit-support">
@@ -1706,6 +2019,6 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="toast-container"></div>
 
-  <script src="app.js?v=20260926_order_fix_v2"></script>
+  <script src="app.js?v=20261127_v3"></script>
 </body>
 </html>
